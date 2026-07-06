@@ -1,0 +1,56 @@
+# CSE Market Monitor Agent configuration
+
+portfolio:
+  - symbol: JKH.N0000
+    name: John Keells Holdings
+    avg_cost: 20.73
+    keywords: ["john keells", "jkh"]
+  - symbol: RCL.N0000
+    name: Royal Ceramics
+    avg_cost: 54.10
+    keywords: ["royal ceramics", "rcl", "tile"]
+  - symbol: SAMP.N0000
+    name: Sampath Bank
+    avg_cost: 164.83
+    keywords: ["sampath"]
+  - symbol: VONE.N0000
+    name: Vallibel One
+    avg_cost: 112.50
+    keywords: ["vallibel"]
+
+thresholds:
+  volume_multiple: 3.0        # today volume > N x trailing 20-session avg
+  ticker_move_pct: 3.0        # intraday move on my tickers
+  aspi_move_pct: 2.0          # intraday move on ASPI index
+  breakeven_pct: 2.0          # price within N% of avg cost
+
+# case-insensitive keyword prefilter for news headlines (company keywords above
+# are added automatically)
+news_keywords:
+  - CBSL
+  - policy rate
+  - interest rate
+  - inflation
+  - bank
+  - construction
+  - tile
+  - budget
+  - IMF
+  - rupee
+  - ASPI
+
+rss_feeds:
+  - https://economynext.com/feed
+  - https://www.ft.lk/rss
+  - https://www.lankabusinessonline.com/feed/
+
+telegram:
+  chat_id: "YOUR_TELEGRAM_CHAT_ID"
+
+market_hours:
+  timezone: Asia/Colombo
+  open: "09:30"
+  close: "14:30"
+
+db_path: cse_agent.db
+log_path: cse_agent.log

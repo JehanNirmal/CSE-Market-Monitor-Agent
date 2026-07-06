@@ -1,0 +1,5 @@
+requests
+feedparser
+pyyaml
+python-dotenv
+anthropic
